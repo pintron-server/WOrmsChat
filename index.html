@@ -325,3 +325,62 @@ homeBtn.onclick=()=>{room=me.country;drawRooms();drawMsgs();};
 clrBtn.onclick=()=>{Reflect.set(db,room,Array.of({s:1,t:'---',tm:now()}));save();drawRooms();drawMsgs();};
 outBtn.onclick=()=>{localStorage.removeItem(SK);me=null;chatBox.style.display='none';authBox.style.display='flex';badge.textContent=Reflect.get(T,lang).guest;};
 initData();save();setTheme(theme);setLang(lang);if(me){room=me.country;openChat();}
+  const u1=document.createElement('div');u1.textContent='🟢 '+uc.f+' '+fNick(me);onlineList.appendChild(u1);
+if(c){const u2=document.createElement('div');u2.textContent='🟢 '+c.f+' '+c.b;onlineList.appendChild(u2);}
+}
+function say(txt){
+const t=String(txt||'').trim();if(!t||!me)return;
+const uc=gC(me.country);
+const msgObj={a:uc.f+' '+fNick(me),t:t,tm:now()};
+if(!Reflect.get(db,room))Reflect.set(db,room,new Array());
+Reflect.get(db,room).push(msgObj);
+appendMsgEl(msgObj);
+msgs.scrollTop=msgs.scrollHeight;
+save();drawRooms();
+}
+bSend.onclick=()=>{say(msgInp.value);msgInp.value='';msgInp.focus();};
+msgInp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();say(msgInp.value);msgInp.value='';}};
+function joinClan(cid){
+if(me.clanId){const old=myCl();if(old)old.members=old.members.filter(m=>m!==me.nick);}
+const tg=clans.find(x=>x.id===cid);if(!tg)return;
+if(!tg.members.includes(me.nick))tg.members.push(me.nick);
+me.clanId=tg.id;const u=users.find(x=>x.nick===me.nick);if(u)u.clanId=tg.id;
+const rid='clan_'+tg.id;if(!Reflect.get(db,rid))Reflect.set(db,rid,Array.of({s:1,t:tg.name,tm:now()}));
+Reflect.get(db,rid).push({s:1,t:me.nick+' +',tm:now()});room=rid;save();refProf();drawRooms();drawMsgs();clanModal.style.display='none';
+}
+function leaveClan(){
+const cl=myCl();if(!cl)return;
+if(cl.leader===me.nick){users.forEach(u=>{if(u.clanId===cl.id)u.clanId=null;});clans=clans.filter(x=>x.id!==cl.id);Reflect.deleteProperty(db,'clan_'+cl.id);}
+else{cl.members=cl.members.filter(m=>m!==me.nick);}
+me.clanId=null;const u=users.find(x=>x.nick===me.nick);if(u)u.clanId=null;if(room.startsWith('clan_'))room=me.country;save();refProf();drawRooms();drawMsgs();drawModal();
+}
+function drawModal(){
+const t=Reflect.get(T,lang),cl=myCl();myClanPanel.textContent='';
+if(cl){const i=document.createElement('div');i.style.marginBottom='6px';i.textContent=cl.icon+' '+cl.name+' ('+cl.tag+') — '+t.ld+': '+cl.leader;const b=document.createElement('button');b.type='button';b.className='btn red';b.textContent=cl.leader===me.nick?t.ds:t.lv;b.onclick=leaveClan;myClanPanel.append(i,b);}
+else{myClanPanel.textContent=t.no;}
+clansList.textContent='';
+clans.forEach(c=>{
+const r=document.createElement('div');r.className='citem';const l=document.createElement('div');
+const st=document.createElement('strong');st.textContent=c.icon+' '+c.name+' ('+c.tag+')';
+const sb=document.createElement('div');sb.style.fontSize='12px';sb.textContent=(c.desc||'')+' • '+t.ld+': '+c.leader;
+l.append(st,sb);r.appendChild(l);
+if(me.clanId===c.id){const sp=document.createElement('span');sp.textContent='✔ '+t.ic;r.appendChild(sp);}
+else{const jb=document.createElement('button');jb.type='button';jb.className='btn gold';jb.textContent=t.jn;jb.onclick=()=>joinClan(c.id);r.appendChild(jb);}
+clansList.appendChild(r);
+});
+}
+clansBtn.onclick=()=>{drawModal();clanModal.style.display='flex';};
+closeModal.onclick=()=>{clanModal.style.display='none';};
+createClanForm.onsubmit=e=>{
+e.preventDefault();const nm=cName.value.trim(),tg=cTag.value.trim().toUpperCase();
+if(nm.length<3||tg.length<2)return;
+const id='c_'+Date.now();clans.push({id,name:nm,tag:tg,icon:cIcon.value,desc:cDesc.value.trim(),leader:me.nick,members:new Array()});
+cName.value='';cTag.value='';cDesc.value='';joinClan(id);
+};
+homeBtn.onclick=()=>{room=me.country;drawRooms();drawMsgs();};
+clrBtn.onclick=()=>{Reflect.set(db,room,Array.of({s:1,t:'---',tm:now()}));save();drawRooms();drawMsgs();};
+outBtn.onclick=()=>{localStorage.removeItem(SK);me=null;chatBox.style.display='none';authBox.style.display='flex';badge.textContent=Reflect.get(T,lang).guest;};
+initData();save();setTheme(theme);setLang(lang);if(me){room=me.country;openChat();}
+</script>
+  </body>
+  </html>
