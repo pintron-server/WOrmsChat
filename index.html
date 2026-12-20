@@ -381,6 +381,7 @@ homeBtn.onclick=()=>{room=me.country;drawRooms();drawMsgs();};
 clrBtn.onclick=()=>{Reflect.set(db,room,Array.of({s:1,t:'---',tm:now()}));save();drawRooms();drawMsgs();};
 outBtn.onclick=()=>{localStorage.removeItem(SK);me=null;chatBox.style.display='none';authBox.style.display='flex';badge.textContent=Reflect.get(T,lang).guest;};
 initData();save();setTheme(theme);setLang(lang);if(me){room=me.country;openChat();}
-</script>
-  </body>
-  </html>
+html
+<script src="app.js?v=2"></script>
+</body>
+</html>
