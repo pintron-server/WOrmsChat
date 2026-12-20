@@ -111,10 +111,10 @@ input,select{width:100%;min-width:0;background:var(--inp);border:1px solid var(-
       <div class="head"><span id="rTitle"># Чат</span><button type="button" class="btn" id="clrBtn" style="padding:3px 8px;font-size:12px">Очистить</button></div>
       <div id="msgs" class="msgs"></div>
       <div class="quick" id="quick"></div>
-      <form id="sendForm" class="send">
+      <div class="send">
         <input id="msgInp" maxlength="250" placeholder="Написать сообщение...">
-        <button type="submit" class="btn gold" id="bSend">Отправить</button>
-      </form>
+        <button type="button" class="btn gold" id="bSend">Отправить</button>
+      </div>
     </div>
     <div class="box">
       <div class="head"><span id="pHead">👤 Профиль</span></div>
@@ -185,7 +185,7 @@ const C=Array.of(
 {id:'cz',ru:'Чехия',en:'Czechia',f:'🇨🇿',b:'Praha_Worm',g:'Ahoj! Kdo dá hru?'},
 {id:'fi',ru:'Финляндия',en:'Finland',f:'🇫🇮',b:'Suomi_Nuke',g:'Moi! Kuka pelaa?'}
 );
-const UK='wc6_u',SK='wc6_s',MK='wc6_m',CK='wc6_c',LK='wc6_l',TK='wc6_t';
+const UK='wc7_u',SK='wc7_s',MK='wc7_m',CK='wc7_c',LK='wc7_l',TK='wc7_t';
 let users=JSON.parse(localStorage.getItem(UK)||'null')||new Array();
 let me=JSON.parse(localStorage.getItem(SK)||'null');
 let db=JSON.parse(localStorage.getItem(MK)||'{}');
@@ -257,21 +257,33 @@ if(cl){const cid='clan_'+cl.id;if(!Reflect.get(db,cid))Reflect.set(db,cid,Array.
 addBtn('global','🌐 Global',db.global.length);
 C.forEach(c=>addBtn(c.id,c.f+' '+Reflect.get(c,lang)+(me.country===c.id?' ★':''),Reflect.get(db,c.id).length));
 }
+function appendMsgEl(m){
+const d=document.createElement('div');d.className='msg'+(m.s?' sys':'');
+if(m.s){d.textContent='('+m.tm+') '+m.t;}else{const h=document.createElement('div');h.style.color='var(--author)';h.style.fontWeight='bold';h.textContent=m.a+' ('+m.tm+')';const tx=document.createElement('div');tx.textContent=m.t;d.append(h,tx);}
+msgs.appendChild(d);
+}
 function drawMsgs(){
 const c=C.find(x=>x.id===room),cl=room.startsWith('clan_')?clans.find(x=>'clan_'+x.id===room):null;
 rTitle.textContent=cl?cl.icon+' '+cl.name+' ('+cl.tag+')':(c?c.f+' '+Reflect.get(c,lang):'🌐 Global');
 msgs.textContent='';
-(Reflect.get(db,room)||new Array()).forEach(m=>{
-const d=document.createElement('div');d.className='msg'+(m.s?' sys':'');
-if(m.s){d.textContent='('+m.tm+') '+m.t;}else{const h=document.createElement('div');h.style.color='var(--author)';h.style.fontWeight='bold';h.textContent=m.a+' ('+m.tm+')';const tx=document.createElement('div');tx.textContent=m.t;d.append(h,tx);}
-msgs.appendChild(d);
-});
+(Reflect.get(db,room)||new Array()).forEach(appendMsgEl);
 msgs.scrollTop=msgs.scrollHeight;
 const uc=gC(me.country);onlineList.textContent='';
 const u1=document.createElement('div');u1.textContent='🟢 '+uc.f+' '+fNick(me);onlineList.appendChild(u1);
 if(c){const u2=document.createElement('div');u2.textContent='🟢 '+c.f+' '+c.b;onlineList.appendChild(u2);}
 }
-function say(txt){const t=txt.trim();if(!t||!me)return;const uc=gC(me.country);Reflect.get(db,room).push({a:uc.f+' '+fNick(me),t:t,tm:now()});save();drawRooms();drawMsgs();}
+function say(txt){
+const t=String(txt||'').trim();if(!t||!me)return;
+const uc=gC(me.country);
+const msgObj={a:uc.f+' '+fNick(me),t:t,tm:now()};
+if(!Reflect.get(db,room))Reflect.set(db,room,new Array());
+Reflect.get(db,room).push(msgObj);
+appendMsgEl(msgObj);
+msgs.scrollTop=msgs.scrollHeight;
+save();drawRooms();
+}
+bSend.onclick=()=>{say(msgInp.value);msgInp.value='';msgInp.focus();};
+msgInp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();say(msgInp.value);msgInp.value='';}};
 function joinClan(cid){
 if(me.clanId){const old=myCl();if(old)old.members=old.members.filter(m=>m!==me.nick);}
 const tg=clans.find(x=>x.id===cid);if(!tg)return;
@@ -309,11 +321,7 @@ if(nm.length<3||tg.length<2)return;
 const id='c_'+Date.now();clans.push({id,name:nm,tag:tg,icon:cIcon.value,desc:cDesc.value.trim(),leader:me.nick,members:new Array()});
 cName.value='';cTag.value='';cDesc.value='';joinClan(id);
 };
-sendForm.onsubmit=e=>{e.preventDefault();say(msgInp.value);msgInp.value='';};
 homeBtn.onclick=()=>{room=me.country;drawRooms();drawMsgs();};
 clrBtn.onclick=()=>{Reflect.set(db,room,Array.of({s:1,t:'---',tm:now()}));save();drawRooms();drawMsgs();};
 outBtn.onclick=()=>{localStorage.removeItem(SK);me=null;chatBox.style.display='none';authBox.style.display='flex';badge.textContent=Reflect.get(T,lang).guest;};
 initData();save();setTheme(theme);setLang(lang);if(me){room=me.country;openChat();}
-</script>
-</body>
-</html>
