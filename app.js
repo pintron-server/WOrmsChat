@@ -1,9 +1,9 @@
 const FB='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 const T={
-ru:{sub:'Лобби и кланы Worms Armageddon • 15 стран',guest:'Гость',tick:'*** WOrmsCHat 2010 — Создавай кланы, вступай в команды и общайся в 15 странах! ***',gate:'🔒 Вход в WOrmsCHat',reg:'Регистрация',log:'Вход',ll:'Язык:',ln:'Никнейм (от 3 символов):',lp:'Пароль (от 4 символов):',lc:'Страна (15 базовых):',br:'Зарегистрироваться',bl:'Войти',ch:'🌍 Чаты и Кланы',clr:'Очистить',snd:'Отправить',ph:'Написать сообщение...',ph2:'👤 Профиль',nl:'Ник:',cl:'Страна:',kl:'Клан:',on:'● В сети',cb:'🛡️ Кланы / Вступить',hm:'🏠 Мой чат',out:'Выйти',ir:'В комнате:',cntl:'Бойцов:',cll:'Кланов:',dark:'🌙 Тёмная тема',light:'☀️ Светлая тема',mt:'🛡️ Кланы WOrmsCHat',nc:'➕ Создать новый клан',bc:'Создать клан',ac:'📋 Все кланы:',no:'Без клана',jn:'Вступить',ic:'Вы в клане',lv:'Покинуть',ds:'Распустить',ld:'Лидер',cc:'🛡️ Чат клана',q:Array.of('Го 1х1?','Создал хост!','Набор в клан!','GG!')},
-en:{sub:'Worms Armageddon Lobby & Clans • 15 Countries',guest:'Guest',tick:'*** WOrmsCHat 2010 — Create clans, join squads and chat across 15 countries! ***',gate:'🔒 WOrmsCHat Access',reg:'Register',log:'Login',ll:'Language:',ln:'Nickname (3+ chars):',lp:'Password (4+ chars):',lc:'Country (15 base):',br:'Create Account',bl:'Sign In',ch:'🌍 Chats & Clans',clr:'Clear',snd:'Send',ph:'Type a message...',ph2:'👤 Profile',nl:'Nick:',cl:'Country:',kl:'Clan:',on:'● Online',cb:'🛡️ Clans / Join',hm:'🏠 My Chat',out:'Logout',ir:'In room:',cntl:'Players:',cll:'Clans:',dark:'🌙 Dark Theme',light:'☀️ Light Theme',mt:'🛡️ WOrmsCHat Clans',nc:'➕ Create New Clan',bc:'Create Clan',ac:'📋 Server Clans:',no:'No clan',jn:'Join',ic:'Joined',lv:'Leave',ds:'Disband',ld:'Leader',cc:'🛡️ Clan Chat',q:Array.of('1v1?','Host is up!','Clan recruiting!','GG!')}
+ru:{sub:'Лобби и кланы Worms Armageddon • 15 стран',guest:'Гость',tick:'*** WOrmsCHat 2010 — Создавай кланы, вступай в команды и общайся в 15 странах! ***',gate:'🔒 Вход в WOrmsCHat',reg:'Регистрация',log:'Вход',ll:'Язык:',ln:'Никнейм (от 3 символов):',lp:'Пароль (от 4 символов):',lc:'Страна (15 базовых):',br:'Зарегистрироваться',bl:'Войти',ch:'🌍 Чаты и Кланы',clr:'Очистить',snd:'Отправить',ph:'Написать сообщение...',ph2:'👤 Профиль',nl:'Ник:',cl:'Страна:',kl:'Клан:',on:'● В сети',cb:'🛡️ Кланы / Вступить',hm:'🏠 Мой чат',out:'Выйти',ir:'В комнате:',cntl:'Бойцов:',cll:'Кланов:',dark:'🌙 Тёмная тема',light:'☀️ Светлая тема',mt:'🛡️ Кланы WOrmsCHat',nc:'➕ Создать новый клан',bc:'Создать клан',ac:'📋 Все кланы:',no:'Без клана',jn:'Вступить',ic:'Вы в клане',lv:'Покинуть',ds:'Распустить',ld:'Лидер',cc:'🛡️ Чат клана',q:['Го 1х1?','Создал хост!','Набор в клан!','GG!']},
+en:{sub:'Worms Armageddon Lobby & Clans • 15 Countries',guest:'Guest',tick:'*** WOrmsCHat 2010 — Create clans, join squads and chat across 15 countries! ***',gate:'🔒 WOrmsCHat Access',reg:'Register',log:'Login',ll:'Language:',ln:'Nickname (3+ chars):',lp:'Password (4+ chars):',lc:'Country (15 base):',br:'Create Account',bl:'Sign In',ch:'🌍 Chats & Clans',clr:'Clear',snd:'Send',ph:'Type a message...',ph2:'👤 Profile',nl:'Nick:',cl:'Country:',kl:'Clan:',on:'● Online',cb:'🛡️ Clans / Join',hm:'🏠 My Chat',out:'Logout',ir:'In room:',cntl:'Players:',cll:'Clans:',dark:'🌙 Dark Theme',light:'☀️ Light Theme',mt:'🛡️ WOrmsCHat Clans',nc:'➕ Create New Clan',bc:'Create Clan',ac:'📋 Server Clans:',no:'No clan',jn:'Join',ic:'Joined',lv:'Leave',ds:'Disband',ld:'Leader',cc:'🛡️ Clan Chat',q:['1v1?','Host is up!','Clan recruiting!','GG!']}
 };
-const C=Array.of(
+const C=[
 {id:'ru',ru:'Россия',en:'Russia',f:'🇷🇺',b:'Ivan_Bazooka',g:'Привет! Кто пойдёт 1х1?'},
 {id:'by',ru:'Беларусь',en:'Belarus',f:'🇧🇾',b:'Minsk_Worm',g:'Здарова землякам!'},
 {id:'kz',ru:'Казахстан',en:'Kazakhstan',f:'🇰🇿',b:'Almaty_Rope',g:'Салем! Ищу соперника.'},
@@ -19,9 +19,9 @@ const C=Array.of(
 {id:'tr',ru:'Турция',en:'Turkey',f:'🇹🇷',b:'Istanbul_WA',g:'Selam! Oda kurdum.'},
 {id:'cz',ru:'Чехия',en:'Czechia',f:'🇨🇿',b:'Praha_Worm',g:'Ahoj! Kdo dá hru?'},
 {id:'fi',ru:'Финляндия',en:'Finland',f:'🇫🇮',b:'Suomi_Nuke',g:'Moi! Kuka pelaa?'}
-);
-const UK='wc8_u',SK='wc8_s',MK='wc8_m',CK='wc8_c',LK='wc8_l',TK='wc8_t';
-let users=JSON.parse(localStorage.getItem(UK)||'null')||new Array();
+];
+const UK='wc9_u',SK='wc9_s',MK='wc9_m',CK='wc9_c',LK='wc9_l',TK='wc9_t';
+let users=JSON.parse(localStorage.getItem(UK)||'[]');
 let me=JSON.parse(localStorage.getItem(SK)||'null');
 let db=JSON.parse(localStorage.getItem(MK)||'{}');
 let clans=JSON.parse(localStorage.getItem(CK)||'null');
@@ -29,27 +29,27 @@ let lang=localStorage.getItem(LK)||'ru';
 let theme=localStorage.getItem(TK)||'light';
 let room='ru';
 
-Array.of('img1','img2','img3','img4').forEach(id=>{const e=document.getElementById(id);if(e)e.onerror=()=>{e.onerror=null;e.src=FB;};});
-function gC(id){return C.find(x=>x.id===id)||C.at(0);}
+['img1','img2','img3','img4'].forEach(id=>{const e=document.getElementById(id);if(e)e.onerror=()=>{e.onerror=null;e.src=FB;};});
+function gC(id){return C.find(x=>x.id===id)||C[0];}
 function initData(){
 if(!clans||!clans.length){
-clans=Array.of({id:'t17',name:'Team17 Veterans',tag:'T17',icon:'💣',desc:'Ropers & BnG',leader:'Team17_Fan',members:Array.of('Team17_Fan')},{id:'rope',name:'Ninja Ropers',tag:'ROPE',icon:'🪢',desc:'Shoppa Masters',leader:'Almaty_Rope',members:Array.of('Almaty_Rope')});
+clans=[{id:'t17',name:'Team17 Veterans',tag:'T17',icon:'💣',desc:'Ropers & BnG',leader:'Team17_Fan',members:['Team17_Fan']},{id:'rope',name:'Ninja Ropers',tag:'ROPE',icon:'🪢',desc:'Shoppa Masters',leader:'Almaty_Rope',members:['Almaty_Rope']}];
 localStorage.setItem(CK,JSON.stringify(clans));
 }
-if(!db.global)db.global=Array.of({s:1,t:'#WormNET-Global',tm:'12:00'});
-C.forEach(c=>{if(!Reflect.get(db,c.id))Reflect.set(db,c.id,Array.of({s:1,t:c.f+' '+c.ru+' / '+c.en,tm:'12:00'},{a:c.f+' '+c.b,t:c.g,tm:'12:05'}));});
-clans.forEach(cl=>{const k='clan_'+cl.id;if(!Reflect.get(db,k))Reflect.set(db,k,Array.of({s:1,t:cl.icon+' '+cl.name,tm:'12:00'}));});
+if(!db.global)db.global=[{s:1,t:'#WormNET-Global',tm:'12:00'}];
+C.forEach(c=>{if(!db[c.id])db[c.id]=[{s:1,t:c.f+' '+c.ru+' / '+c.en,tm:'12:00'},{a:c.f+' '+c.b,t:c.g,tm:'12:05'}];});
+clans.forEach(cl=>{const k='clan_'+cl.id;if(!db[k])db[k]=[{s:1,t:cl.icon+' '+cl.name,tm:'12:00'}];});
 localStorage.setItem(MK,JSON.stringify(db));
 }
 function save(){localStorage.setItem(UK,JSON.stringify(users));localStorage.setItem(CK,JSON.stringify(clans));localStorage.setItem(MK,JSON.stringify(db));if(me)localStorage.setItem(SK,JSON.stringify(me));cnt.textContent=String(Math.max(1,users.length)).padStart(4,'0');clansCnt.textContent=String(clans.length).padStart(2,'0');}
 function myCl(){return me&&me.clanId?clans.find(c=>c.id===me.clanId):null;}
 function fNick(u){const cl=u.clanId?clans.find(c=>c.id===u.clanId):null;return (cl?cl.icon+'('+cl.tag+') ':'')+u.nick;}
 function now(){return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
-function setTheme(th){theme=th;localStorage.setItem(TK,theme);document.body.classList.toggle('dark',theme==='dark');themeBtn.textContent=theme==='dark'?Reflect.get(T,lang).light:Reflect.get(T,lang).dark;}
+function setTheme(th){theme=th;localStorage.setItem(TK,theme);document.body.classList.toggle('dark',theme==='dark');themeBtn.textContent=theme==='dark'?T[lang].light:T[lang].dark;}
 themeBtn.onclick=()=>setTheme(theme==='dark'?'light':'dark');
 function setLang(l){
 lang=l;localStorage.setItem(LK,lang);langTop.value=lang;rLang.value=lang;
-const t=Reflect.get(T,lang);
+const t=T[lang];
 subTxt.textContent=t.sub;ticker.textContent=t.tick;gateTxt.textContent=t.gate;tReg.textContent=t.reg;tLog.textContent=t.log;
 lLang.textContent=t.ll;lNick.textContent=t.ln;lPass.textContent=t.lp;lCountry.textContent=t.lc;bReg.textContent=t.br;
 lNick2.textContent=t.ln;lPass2.textContent=t.lp;bLog.textContent=t.bl;cHead.textContent=t.ch;clrBtn.textContent=t.clr;
@@ -59,7 +59,7 @@ inRm.textContent=t.ir;cntL.textContent=t.cntl;clL.textContent=t.cll;mTitle.textC
 bCreate.textContent=t.bc;acTitle.textContent=t.ac;themeBtn.textContent=theme==='dark'?t.light:t.dark;
 if(!me)badge.textContent=t.guest;
 const cur=rCountry.value||'ru';rCountry.textContent='';
-C.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.f+' '+Reflect.get(c,lang);rCountry.appendChild(o);});
+C.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.f+' '+c[lang];rCountry.appendChild(o);});
 rCountry.value=cur;
 quick.textContent='';
 t.q.forEach(txt=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=txt;b.onclick=()=>say(txt);quick.appendChild(b);});
@@ -75,7 +75,7 @@ const nick=rNick.value.trim(),pass=rPass.value,country=rCountry.value;
 if(nick.length<3||pass.length<4){eReg.textContent='Min 3 / 4';eReg.style.display='block';return;}
 if(users.some(u=>u.nick.toLowerCase()===nick.toLowerCase())){eReg.textContent='Taken!';eReg.style.display='block';return;}
 me={nick,pass,country,clanId:null};users.push(me);room=me.country;
-Reflect.get(db,room).push({s:1,t:nick+' -> '+room.toUpperCase(),tm:now()});save();openChat();
+db[room].push({s:1,t:nick+' -> '+room.toUpperCase(),tm:now()});save();openChat();
 };
 fLog.onsubmit=e=>{
 e.preventDefault();eLog.style.display='none';
@@ -83,14 +83,14 @@ const f=users.find(u=>u.nick.toLowerCase()===lNick.value.trim().toLowerCase()&&u
 if(!f){eLog.textContent='Error!';eLog.style.display='block';return;}
 me=f;localStorage.setItem(SK,JSON.stringify(me));room=me.country;openChat();
 };
-function refProf(){const c=gC(me.country),cl=myCl(),fn=fNick(me);badge.textContent=c.f+' '+fn;pNick.textContent=fn;pCountry.textContent=c.f+' '+Reflect.get(c,lang);pClan.textContent=cl?cl.icon+' '+cl.name+' ('+cl.tag+')':Reflect.get(T,lang).no;}
+function refProf(){const c=gC(me.country),cl=myCl(),fn=fNick(me);badge.textContent=c.f+' '+fn;pNick.textContent=fn;pCountry.textContent=c.f+' '+c[lang];pClan.textContent=cl?cl.icon+' '+cl.name+' ('+cl.tag+')':T[lang].no;}
 function openChat(){authBox.style.display='none';chatBox.style.display='grid';refProf();drawRooms();drawMsgs();}
 function addBtn(id,lbl,n){const b=document.createElement('button');b.type='button';b.className='rbtn'+(room===id?' on':'');const s1=document.createElement('span');s1.textContent=lbl;const s2=document.createElement('span');s2.textContent='('+n+')';b.append(s1,s2);b.onclick=()=>{room=id;drawRooms();drawMsgs();};rooms.appendChild(b);}
 function drawRooms(){
 rooms.textContent='';const cl=myCl();
-if(cl){const cid='clan_'+cl.id;if(!Reflect.get(db,cid))Reflect.set(db,cid,Array.of({s:1,t:cl.name,tm:now()}));addBtn(cid,cl.icon+' '+Reflect.get(T,lang).cc,Reflect.get(db,cid).length);}
+if(cl){const cid='clan_'+cl.id;if(!db[cid])db[cid]=[{s:1,t:cl.name,tm:now()}];addBtn(cid,cl.icon+' '+T[lang].cc,db[cid].length);}
 addBtn('global','🌐 Global',db.global.length);
-C.forEach(c=>addBtn(c.id,c.f+' '+Reflect.get(c,lang)+(me.country===c.id?' ★':''),Reflect.get(db,c.id).length));
+C.forEach(c=>addBtn(c.id,c.f+' '+c[lang]+(me.country===c.id?' ★':''),db[c.id].length));
 }
 function appendMsgEl(m){
 const d=document.createElement('div');d.className='msg'+(m.s?' sys':'');
@@ -99,9 +99,9 @@ msgs.appendChild(d);
 }
 function drawMsgs(){
 const c=C.find(x=>x.id===room),cl=room.startsWith('clan_')?clans.find(x=>'clan_'+x.id===room):null;
-rTitle.textContent=cl?cl.icon+' '+cl.name+' ('+cl.tag+')':(c?c.f+' '+Reflect.get(c,lang):'🌐 Global');
+rTitle.textContent=cl?cl.icon+' '+cl.name+' ('+cl.tag+')':(c?c.f+' '+c[lang]:'🌐 Global');
 msgs.textContent='';
-(Reflect.get(db,room)||new Array()).forEach(appendMsgEl);
+(db[room]||[]).forEach(appendMsgEl);
 msgs.scrollTop=msgs.scrollHeight;
 const uc=gC(me.country);onlineList.textContent='';
 const u1=document.createElement('div');u1.textContent='🟢 '+uc.f+' '+fNick(me);onlineList.appendChild(u1);
@@ -111,8 +111,8 @@ function say(txt){
 const t=String(txt||'').trim();if(!t||!me)return;
 const uc=gC(me.country);
 const msgObj={a:uc.f+' '+fNick(me),t:t,tm:now()};
-if(!Reflect.get(db,room))Reflect.set(db,room,new Array());
-Reflect.get(db,room).push(msgObj);
+if(!db[room])db[room]=[];
+db[room].push(msgObj);
 appendMsgEl(msgObj);
 msgs.scrollTop=msgs.scrollHeight;
 save();drawRooms();
@@ -124,17 +124,17 @@ if(me.clanId){const old=myCl();if(old)old.members=old.members.filter(m=>m!==me.n
 const tg=clans.find(x=>x.id===cid);if(!tg)return;
 if(!tg.members.includes(me.nick))tg.members.push(me.nick);
 me.clanId=tg.id;const u=users.find(x=>x.nick===me.nick);if(u)u.clanId=tg.id;
-const rid='clan_'+tg.id;if(!Reflect.get(db,rid))Reflect.set(db,rid,Array.of({s:1,t:tg.name,tm:now()}));
-Reflect.get(db,rid).push({s:1,t:me.nick+' +',tm:now()});room=rid;save();refProf();drawRooms();drawMsgs();clanModal.style.display='none';
+const rid='clan_'+tg.id;if(!db[rid])db[rid]=[{s:1,t:tg.name,tm:now()}];
+db[rid].push({s:1,t:me.nick+' +',tm:now()});room=rid;save();refProf();drawRooms();drawMsgs();clanModal.style.display='none';
 }
 function leaveClan(){
 const cl=myCl();if(!cl)return;
-if(cl.leader===me.nick){users.forEach(u=>{if(u.clanId===cl.id)u.clanId=null;});clans=clans.filter(x=>x.id!==cl.id);Reflect.deleteProperty(db,'clan_'+cl.id);}
+if(cl.leader===me.nick){users.forEach(u=>{if(u.clanId===cl.id)u.clanId=null;});clans=clans.filter(x=>x.id!==cl.id);delete db['clan_'+cl.id];}
 else{cl.members=cl.members.filter(m=>m!==me.nick);}
 me.clanId=null;const u=users.find(x=>x.nick===me.nick);if(u)u.clanId=null;if(room.startsWith('clan_'))room=me.country;save();refProf();drawRooms();drawMsgs();drawModal();
 }
 function drawModal(){
-const t=Reflect.get(T,lang),cl=myCl();myClanPanel.textContent='';
+const t=T[lang],cl=myCl();myClanPanel.textContent='';
 if(cl){const i=document.createElement('div');i.style.marginBottom='6px';i.textContent=cl.icon+' '+cl.name+' ('+cl.tag+') — '+t.ld+': '+cl.leader;const b=document.createElement('button');b.type='button';b.className='btn red';b.textContent=cl.leader===me.nick?t.ds:t.lv;b.onclick=leaveClan;myClanPanel.append(i,b);}
 else{myClanPanel.textContent=t.no;}
 clansList.textContent='';
@@ -153,10 +153,10 @@ closeModal.onclick=()=>{clanModal.style.display='none';};
 createClanForm.onsubmit=e=>{
 e.preventDefault();const nm=cName.value.trim(),tg=cTag.value.trim().toUpperCase();
 if(nm.length<3||tg.length<2)return;
-const id='c_'+Date.now();clans.push({id,name:nm,tag:tg,icon:cIcon.value,desc:cDesc.value.trim(),leader:me.nick,members:new Array()});
+const id='c_'+Date.now();clans.push({id,name:nm,tag:tg,icon:cIcon.value,desc:cDesc.value.trim(),leader:me.nick,members:[]});
 cName.value='';cTag.value='';cDesc.value='';joinClan(id);
 };
 homeBtn.onclick=()=>{room=me.country;drawRooms();drawMsgs();};
-clrBtn.onclick=()=>{Reflect.set(db,room,Array.of({s:1,t:'---',tm:now()}));save();drawRooms();drawMsgs();};
-outBtn.onclick=()=>{localStorage.removeItem(SK);me=null;chatBox.style.display='none';authBox.style.display='flex';badge.textContent=Reflect.get(T,lang).guest;};
+clrBtn.onclick=()=>{db[room]=[{s:1,t:'---',tm:now()}];save();drawRooms();drawMsgs();};
+outBtn.onclick=()=>{localStorage.removeItem(SK);me=null;chatBox.style.display='none';authBox.style.display='flex';badge.textContent=T[lang].guest;};
 initData();save();setTheme(theme);setLang(lang);if(me){room=me.country;openChat();}
